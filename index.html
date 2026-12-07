@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Duelo de grimorios de Aritmancia</title>
+<title>Duelo de calderos de Aritmancia</title>
 <style>
   @font-face {
     font-family: "Harry P";
@@ -277,91 +277,93 @@
     to { transform: scale(1.04); }
   }
 
-  /* Spellbook Pieces */
-  .spellbook {
-    border-radius: 7px 11px 11px 7px;
+  /* Cauldron Pieces */
+  .cauldron {
+    border-radius: 18% 18% 45% 45%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
+    padding-top: 12%;
     cursor: pointer;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
   }
 
-  /* Book Spine & Pages Detail */
-  .spellbook::before {
+  .cauldron::before {
     content: "";
     position: absolute;
-    left: 4px;
-    top: 3px;
-    bottom: 3px;
-    width: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.25);
+    left: -5%;
+    top: -5%;
+    width: 110%;
+    height: 24%;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: #47335a;
   }
 
-  .spellbook::after {
+  .cauldron::after {
     content: "";
     position: absolute;
-    right: 3px;
-    top: 4px;
-    bottom: 4px;
-    width: 3px;
-    border-radius: 1px;
-    background: #f6eed9;
+    top: -12%;
+    left: 38%;
+    width: 12%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d7ed9b;
+    box-shadow: 9px 3px 0 -1px #b4df76, -6px 5px 0 -1px #b4df76;
   }
 
-  .spellbook.p1 {
+  .cauldron.p1 {
     background: linear-gradient(135deg, var(--p1-main), var(--p1-dark));
     border: 2px solid var(--p1-accent);
     color: var(--p1-accent);
   }
 
-  .spellbook.p2 {
+  .cauldron.p2 {
     background: linear-gradient(135deg, var(--p2-main), var(--p2-dark));
     border: 2px solid var(--p2-accent);
     color: var(--p2-accent);
   }
 
   /* Sizes: 1 = Small, 2 = Medium, 3 = Large */
-  .spellbook.size-1 {
+  .cauldron.size-1 {
     width: 36px;
     height: 42px;
     font-size: 0.78rem;
   }
 
-  .spellbook.size-2 {
+  .cauldron.size-2 {
     width: 52px;
     height: 60px;
     font-size: 1rem;
   }
 
-  .spellbook.size-3 {
+  .cauldron.size-3 {
     width: 70px;
     height: 80px;
     font-size: 1.25rem;
   }
 
   /* Compact sizing inside shelf trays */
-  .tray-slot .spellbook.size-1 { width: 28px; height: 34px; font-size: 0.7rem; }
-  .tray-slot .spellbook.size-2 { width: 36px; height: 44px; font-size: 0.85rem; }
-  .tray-slot .spellbook.size-3 { width: 44px; height: 54px; font-size: 1rem; }
+  .tray-slot .cauldron.size-1 { width: 28px; height: 34px; font-size: 0.7rem; }
+  .tray-slot .cauldron.size-2 { width: 36px; height: 44px; font-size: 0.85rem; }
+  .tray-slot .cauldron.size-3 { width: 44px; height: 54px; font-size: 1rem; }
 
-  .spellbook.selected {
+  .cauldron.selected {
     transform: translateY(-6px) scale(1.08);
     box-shadow: 0 0 16px 4px var(--gold);
     z-index: 5;
   }
 
-  .book-emblem {
+  .cauldron-emblem {
     font-weight: bold;
     line-height: 1;
     pointer-events: none;
   }
 
-  .book-size-tag {
+  .cauldron-size-tag {
     font-size: 0.6em;
     letter-spacing: 0.5px;
     opacity: 0.9;
@@ -369,7 +371,7 @@
     pointer-events: none;
   }
 
-  /* Stack indicator badge when a book covers another */
+  /* Stack indicator badge when a cauldron covers another */
   .stack-badge {
     position: absolute;
     top: -6px;
@@ -491,7 +493,7 @@
 
 <header>
   <div class="title-row">
-    <h1>Duelo de grimorios de Aritmancia</h1>
+    <h1>Duelo de calderos de Aritmancia</h1>
     <span id="easter-feather" title="Tócame...">🪶</span>
   </div>
   <div class="toolbar">
@@ -505,7 +507,7 @@
 
 <div id="status-banner">
   <span class="turn-dot" id="turn-dot" style="background: var(--p1-main);"></span>
-  <span id="status-text">Turno de la Bruja Escarlata: ¡elige un grimorio!</span>
+  <span id="status-text">Turno de la Bruja Escarlata: ¡elige un caldero!</span>
 </div>
 
 <main id="arena">
@@ -513,7 +515,7 @@
   <section class="shelf" id="shelf-p2">
     <div class="shelf-header">
       <span id="p2-label">🌿 Erudito Esmeralda (Profe Bot)</span>
-      <span>Tomos P • M • G</span>
+      <span>Calderos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p2"></div>
   </section>
@@ -525,26 +527,26 @@
   <section class="shelf active-turn" id="shelf-p1">
     <div class="shelf-header">
       <span id="p1-label">🦁 Bruja Escarlata (tú)</span>
-      <span>Tomos P • M • G</span>
+      <span>Calderos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p1"></div>
   </section>
 </main>
 
 <footer>
-  Hecho con magia para la Navidad de 2026 • Toca un grimorio y luego una casilla iluminada
+  Hecho con magia para la Navidad de 2026 • Toca un caldero y luego una casilla iluminada
 </footer>
 
 <!-- Rules Modal -->
 <div class="modal-backdrop" id="rules-modal">
   <div class="modal-card">
-    <h2>📜 Cómo ganar el duelo de grimorios</h2>
+    <h2>📜 Cómo ganar el duelo de calderos</h2>
     <ul>
-      <li><strong>Objetivo:</strong> Alinea <strong>3 grimorios visibles</strong> de tu color, horizontal, vertical o diagonalmente.</li>
-      <li><strong>Tres tamaños:</strong> Cada jugador tiene 2 tomos pequeños (<strong>P</strong>), 2 medianos (<strong>M</strong>) y 2 grandes (<strong>G</strong>).</li>
-      <li><strong>Magia de apilar:</strong> En tu turno, coloca un grimorio de tu estante en el tablero <em>o</em> mueve uno de tus grimorios visibles que ya esté en el tablero.</li>
-      <li><strong>Cubre los tomos más pequeños:</strong> Un grimorio más grande puede colocarse encima de <em>cualquier</em> grimorio más pequeño (¡tuyo o de tu rival!).</li>
-      <li><strong>Ojo:</strong> Si levantas un grimorio del tablero, ¡se revela lo que estaba oculto debajo!</li>
+      <li><strong>Objetivo:</strong> Alinea <strong>3 calderos visibles</strong> de tu color, horizontal, vertical o diagonalmente.</li>
+      <li><strong>Tres tamaños:</strong> Cada jugador tiene 2 calderos pequeños (<strong>P</strong>), 2 medianos (<strong>M</strong>) y 2 grandes (<strong>G</strong>).</li>
+      <li><strong>Magia de apilar:</strong> En tu turno, coloca un caldero de tu estante en el tablero <em>o</em> mueve uno de tus calderos visibles que ya esté en el tablero.</li>
+      <li><strong>Cubre los calderos más pequeños:</strong> Un caldero más grande puede colocarse encima de <em>cualquier</em> caldero más pequeño (¡tuyo o de tu rival!).</li>
+      <li><strong>Ojo:</strong> Si levantas un caldero del tablero, ¡se revela lo que estaba oculto debajo!</li>
     </ul>
     <button class="modal-close" id="btn-close-rules">¡Travesura realizada! ¡A jugar!</button>
   </div>
@@ -597,14 +599,12 @@
     select() {
       playTone(587.33, "sine", 0.16, 0, 0.12, 880); // D5 -> A5 sparkle
     },
-    place() {
-      playTone(330, "triangle", 0.18, 0, 0.16, 196); // Soft book thud
-      playTone(659.25, "sine", 0.22, 0.04, 0.09);   // Chime
-    },
-    gobble() {
-      playTone(220, "sawtooth", 0.24, 0, 0.12, 110); // Deep slam
-      playTone(523.25, "sine", 0.25, 0.05, 0.11);
-      playTone(783.99, "sine", 0.28, 0.11, 0.11);
+    place(covering) {
+      if (covering) playTone(180, "triangle", 0.16, 0, 0.09, 110);
+      playTone(260, "sine", 0.12, 0, 0.13, 420);
+      playTone(380, "sine", 0.1, 0.07, 0.1, 580);
+      playTone(220, "sine", 0.14, 0.14, 0.12, 350);
+      playTone(430, "sine", 0.09, 0.23, 0.08, 650);
     },
     win() {
       const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
@@ -723,11 +723,7 @@
     board[move.to].push(pieceObj);
     selected = null;
 
-    if (hadPiece) {
-      sfx.gobble();
-    } else {
-      sfx.place();
-    }
+    sfx.place(hadPiece);
 
     const result = checkWinner(board);
     if (result) {
@@ -877,16 +873,16 @@
   const statusTextEl = document.getElementById("status-text");
   const turnDotEl = document.getElementById("turn-dot");
 
-  function createBookElement(piece, isSelected, stackCount = 1) {
+  function createCauldronElement(piece, isSelected, stackCount = 1) {
     const div = document.createElement("div");
-    div.className = `spellbook p${piece.player} size-${piece.size}` + (isSelected ? " selected" : "");
+    div.className = `cauldron p${piece.player} size-${piece.size}` + (isSelected ? " selected" : "");
 
     const emblem = document.createElement("span");
-    emblem.className = "book-emblem";
+    emblem.className = "cauldron-emblem";
     emblem.textContent = EMBLEMS[piece.player];
 
     const tag = document.createElement("span");
-    tag.className = "book-size-tag";
+    tag.className = "cauldron-size-tag";
     tag.textContent = SIZE_LABELS[piece.size];
 
     div.appendChild(emblem);
@@ -896,7 +892,7 @@
       const badge = document.createElement("span");
       badge.className = "stack-badge";
       badge.textContent = stackCount;
-      badge.title = `${stackCount} grimorios apilados aquí`;
+      badge.title = `${stackCount} calderos apilados aquí`;
       div.appendChild(badge);
     }
 
@@ -932,12 +928,12 @@
     } else {
       turnDotEl.style.background = currentPlayer === 1 ? "var(--p1-main)" : "var(--p2-main)";
       if (vsAI && currentPlayer === 2) {
-        statusTextEl.textContent = "Profe Bot está consultando tomos antiguos...";
+        statusTextEl.textContent = "Profe Bot está preparando su poción...";
       } else {
         const name = currentPlayer === 1 ? "Bruja Escarlata" : "Erudito Esmeralda";
         statusTextEl.textContent = selected
-          ? `${name}: ¡toca una casilla iluminada para lanzar el hechizo!`
-          : `Turno de ${name}: ¡elige un grimorio!`;
+          ? `${name}: ¡toca una casilla iluminada para colocar el caldero!`
+          : `Turno de ${name}: ¡elige un caldero!`;
       }
     }
 
@@ -955,9 +951,9 @@
 
         if (piece) {
           const isSel = selected && selected.source === "reserve" && selected.id === piece.id;
-          const bookEl = createBookElement(piece, isSel, 1);
+          const cauldronEl = createCauldronElement(piece, isSel, 1);
 
-          bookEl.addEventListener("click", (e) => {
+          cauldronEl.addEventListener("click", (e) => {
             e.stopPropagation();
             if (gameOver) return;
             if (vsAI && currentPlayer === 2) return;
@@ -977,7 +973,7 @@
             render();
           });
 
-          slot.appendChild(bookEl);
+          slot.appendChild(cauldronEl);
         }
         trayEl.appendChild(slot);
       });
@@ -1000,8 +996,8 @@
 
       if (top) {
         const isSel = selected && selected.source === "board" && selected.index === i;
-        const bookEl = createBookElement(top, isSel, stack.length);
-        cellEl.appendChild(bookEl);
+        const cauldronEl = createCauldronElement(top, isSel, stack.length);
+        cellEl.appendChild(cauldronEl);
       }
 
       cellEl.addEventListener("click", () => {
