@@ -500,7 +500,7 @@
   <!-- Player 2 Shelf (Top) -->
   <section class="shelf" id="shelf-p2">
     <div class="shelf-header">
-      <span id="p2-label">🌿 Profesor Bot</span>
+      <span id="p2-label">🐍 Profesor Bot</span>
       <span>Calderos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p2"></div>
@@ -612,7 +612,7 @@
   ];
 
   const SIZE_LABELS = { 1: "P", 2: "M", 3: "G" };
-  const EMBLEMS = { 1: "⚡", 2: "🔮" };
+  const EMBLEMS = { 1: "⚡️", 2: "🐍" };
 
   let vsAI = true;
   let currentPlayer = 1; // 1 = Lúa, 2 = Profesor Bot / Oponente
@@ -888,8 +888,8 @@
   function updateLabels() {
     document.getElementById("p1-label").textContent = "🦁 Lúa";
     document.getElementById("p2-label").textContent = vsAI
-      ? "🌿 Profesor Bot"
-      : "🌿 Oponente";
+      ? "🐍 Profesor Bot"
+      : "🐍 Oponente";
   }
 
   function render() {
