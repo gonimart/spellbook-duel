@@ -12,7 +12,7 @@
   }
 
   :root {
-    font-size: 120%;
+    font-size: 145%;
     --bg-dark: #161320;
     --bg-card: #221d33;
     --parchment: #f4e8c1;
@@ -82,7 +82,7 @@
   h1 {
     margin: 0;
     font-family: "Harry P", Georgia, "Times New Roman", serif;
-    font-size: clamp(1.25rem, 6vw, 2.1rem);
+    font-size: clamp(1.25rem, 7.5vw, 2.1rem);
     line-height: 1.2;
     color: var(--gold);
     text-shadow: 0 2px 10px rgba(245, 197, 66, 0.35);
@@ -146,7 +146,7 @@
     border-radius: 12px;
     padding: 9px 14px;
     text-align: center;
-    font-size: clamp(0.95rem, 4.08vw, 1.1rem);
+    font-size: clamp(0.95rem, 5vw, 1.1rem);
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -212,16 +212,15 @@
 
   .shelf-pieces {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     align-items: center;
     justify-items: center;
-    min-height: 62px;
   }
 
   .tray-slot {
     width: 100%;
-    height: 60px;
+    height: clamp(76px, 30vw, 110px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -231,8 +230,8 @@
 
   /* 3x3 Parchment Board */
   .board {
-    width: min(86vw, 340px);
-    height: min(86vw, 340px);
+    width: min(100%, 500px);
+    aspect-ratio: 1;
     background: linear-gradient(145deg, var(--parchment), var(--parchment-dark));
     border: 4px solid var(--parchment-border);
     border-radius: 18px;
@@ -279,11 +278,8 @@
 
   /* Cauldron Pieces */
   .cauldron {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     position: relative;
+    aspect-ratio: 1;
     cursor: pointer;
     transition: transform 0.16s ease, filter 0.16s ease;
     filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.65));
@@ -312,27 +308,22 @@
 
   /* Sizes: 1 = Small, 2 = Medium, 3 = Large */
   .cauldron.size-1 {
-    width: 36px;
-    height: 42px;
-    font-size: 0.78rem;
+    width: 55%;
+    max-width: 60px;
+    font-size: clamp(0.65rem, 3.8vw, 0.85rem);
   }
 
   .cauldron.size-2 {
-    width: 52px;
-    height: 60px;
-    font-size: 1rem;
+    width: 72%;
+    max-width: 80px;
+    font-size: clamp(0.75rem, 4.4vw, 1rem);
   }
 
   .cauldron.size-3 {
-    width: 70px;
-    height: 80px;
-    font-size: 1.25rem;
+    width: 90%;
+    max-width: 110px;
+    font-size: clamp(0.85rem, 5vw, 1.15rem);
   }
-
-  /* Compact sizing inside shelf trays */
-  .tray-slot .cauldron.size-1 { width: 28px; height: 34px; font-size: 0.7rem; }
-  .tray-slot .cauldron.size-2 { width: 36px; height: 44px; font-size: 0.85rem; }
-  .tray-slot .cauldron.size-3 { width: 44px; height: 54px; font-size: 1rem; }
 
   .cauldron.selected {
     transform: translateY(-6px) scale(1.08);
@@ -340,21 +331,26 @@
     z-index: 5;
   }
 
-  .cauldron-emblem {
-    position: relative;
-    font-weight: bold;
-    line-height: 1;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  .cauldron-content {
+    position: absolute;
+    inset: 32% 10% 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
   }
 
-  .cauldron-size-tag {
-    position: relative;
-    font-size: 0.6em;
-    letter-spacing: 0.5px;
+  .cauldron-emblem {
+    font-weight: bold;
+    line-height: 1;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    margin-top: 2px;
-    pointer-events: none;
+  }
+
+  .cauldron-size-tag {
+    font-size: 0.65em;
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   }
 
   /* Stack indicator badge when a cauldron covers another */
@@ -366,8 +362,8 @@
     color: var(--gold);
     border: 1px solid var(--gold);
     border-radius: 50%;
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     font-size: 0.68rem;
     display: flex;
     align-items: center;
@@ -871,8 +867,11 @@
     tag.className = "cauldron-size-tag";
     tag.textContent = SIZE_LABELS[piece.size];
 
-    div.appendChild(emblem);
-    div.appendChild(tag);
+    const content = document.createElement("span");
+    content.className = "cauldron-content";
+    content.appendChild(emblem);
+    content.appendChild(tag);
+    div.appendChild(content);
 
     if (stackCount > 1) {
       const badge = document.createElement("span");
