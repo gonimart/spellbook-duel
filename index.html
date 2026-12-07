@@ -279,51 +279,34 @@
 
   /* Cauldron Pieces */
   .cauldron {
-    border-radius: 18% 18% 45% 45%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
-    padding-top: 12%;
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.16s ease, filter 0.16s ease;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.65));
   }
 
   .cauldron::before {
     content: "";
     position: absolute;
-    left: -5%;
-    top: -5%;
-    width: 110%;
-    height: 24%;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    background: #47335a;
-  }
-
-  .cauldron::after {
-    content: "";
-    position: absolute;
-    top: -12%;
-    left: 38%;
-    width: 12%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #d7ed9b;
-    box-shadow: 9px 3px 0 -1px #b4df76, -6px 5px 0 -1px #b4df76;
+    inset: 0;
+    background: linear-gradient(135deg, var(--piece-main), var(--piece-dark));
+    -webkit-mask: url("assets/cauldron.svg") center / contain no-repeat;
+    mask: url("assets/cauldron.svg") center / contain no-repeat;
   }
 
   .cauldron.p1 {
-    background: linear-gradient(135deg, var(--p1-main), var(--p1-dark));
-    border: 2px solid var(--p1-accent);
+    --piece-main: var(--p1-main);
+    --piece-dark: var(--p1-dark);
     color: var(--p1-accent);
   }
 
   .cauldron.p2 {
-    background: linear-gradient(135deg, var(--p2-main), var(--p2-dark));
-    border: 2px solid var(--p2-accent);
+    --piece-main: var(--p2-main);
+    --piece-dark: var(--p2-dark);
     color: var(--p2-accent);
   }
 
@@ -353,20 +336,23 @@
 
   .cauldron.selected {
     transform: translateY(-6px) scale(1.08);
-    box-shadow: 0 0 16px 4px var(--gold);
+    filter: drop-shadow(0 0 7px var(--gold));
     z-index: 5;
   }
 
   .cauldron-emblem {
+    position: relative;
     font-weight: bold;
     line-height: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     pointer-events: none;
   }
 
   .cauldron-size-tag {
+    position: relative;
     font-size: 0.6em;
     letter-spacing: 0.5px;
-    opacity: 0.9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     margin-top: 2px;
     pointer-events: none;
   }
