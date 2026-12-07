@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Duelo de calderos de Aritmancia</title>
+<title>Duelo de calderos</title>
 <style>
   @font-face {
     font-family: "Harry P";
@@ -90,7 +90,7 @@
   }
 
   #easter-feather {
-    font-size: 1.65rem;
+    font-size: 1.85rem;
     cursor: pointer;
     display: inline-block;
     transition: transform 0.25s ease;
@@ -489,15 +489,15 @@
 <body>
 
 <canvas id="confetti-canvas"></canvas>
-<div id="toast">✨ ¡Wingardium Leviosa! ✨</div>
+<div id="toast">✨ Wingardium Leviosa! ✨</div>
 
 <header>
   <div class="title-row">
-    <h1>Duelo de calderos de Aritmancia</h1>
+    <h1>Duelo de calderos</h1>
     <span id="easter-feather" title="Tócame...">🪶</span>
   </div>
   <div class="toolbar">
-    <button id="btn-mode-ai" class="active-mode">1 jugador vs. Profe Bot</button>
+    <button id="btn-mode-ai" class="active-mode">1 jugador vs. Profesor Bot</button>
     <button id="btn-mode-2p">Duelo de 2 jugadores</button>
     <button id="btn-rules">📜 Reglas</button>
     <button id="btn-sound">🔊 Sonido</button>
@@ -507,14 +507,14 @@
 
 <div id="status-banner">
   <span class="turn-dot" id="turn-dot" style="background: var(--p1-main);"></span>
-  <span id="status-text">Turno de la Bruja Escarlata: ¡elige un caldero!</span>
+  <span id="status-text">Turno de Lúa: elige un caldero!</span>
 </div>
 
 <main id="arena">
   <!-- Player 2 Shelf (Top) -->
   <section class="shelf" id="shelf-p2">
     <div class="shelf-header">
-      <span id="p2-label">🌿 Erudito Esmeralda (Profe Bot)</span>
+      <span id="p2-label">🌿 Profesor Bot</span>
       <span>Calderos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p2"></div>
@@ -526,7 +526,7 @@
   <!-- Player 1 Shelf (Bottom) -->
   <section class="shelf active-turn" id="shelf-p1">
     <div class="shelf-header">
-      <span id="p1-label">🦁 Bruja Escarlata (tú)</span>
+      <span id="p1-label">🦁 Lúa</span>
       <span>Calderos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p1"></div>
