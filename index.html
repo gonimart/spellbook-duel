@@ -629,7 +629,7 @@
   const EMBLEMS = { 1: "⚡", 2: "🔮" };
 
   let vsAI = true;
-  let currentPlayer = 1; // 1 = Scarlet Witch, 2 = Emerald Scholar / Bot
+  let currentPlayer = 1; // 1 = Lúa, 2 = Profesor Bot / Oponente
   let board = [];        // Array of 9 stacks: [{ player, size, id }, ...]
   let reserves = { 1: [], 2: [] };
   let selected = null;   // { source: 'reserve' | 'board', player, size, index, id }
@@ -900,12 +900,10 @@
   }
 
   function updateLabels() {
-    document.getElementById("p1-label").textContent = vsAI
-      ? "🦁 Bruja Escarlata (tú)"
-      : "🦁 Bruja Escarlata (jugador 1)";
+    document.getElementById("p1-label").textContent = "🦁 Lúa";
     document.getElementById("p2-label").textContent = vsAI
-      ? "🌿 Erudito Esmeralda (Profe Bot)"
-      : "🌿 Erudito Esmeralda (jugador 2)";
+      ? "🌿 Profesor Bot"
+      : "🌿 Oponente";
   }
 
   function render() {
@@ -915,22 +913,19 @@
 
     // Status message
     if (gameOver) {
-      const winnerName = currentPlayer === 1
-        ? "Bruja Escarlata"
-        : (vsAI ? "Profe Bot" : "Erudito Esmeralda");
       // Check actual winner from winningCells
       const actualWinner = topPiece(winningCells[0]).player;
       const finalName = actualWinner === 1
-        ? "Bruja Escarlata"
-        : (vsAI ? "Profe Bot" : "Erudito Esmeralda");
+        ? "Lúa"
+        : (vsAI ? "Profesor Bot" : "Oponente");
       turnDotEl.style.background = actualWinner === 1 ? "var(--p1-main)" : "var(--p2-main)";
       statusTextEl.textContent = `🏆 ¡${finalName} gana el duelo!`;
     } else {
       turnDotEl.style.background = currentPlayer === 1 ? "var(--p1-main)" : "var(--p2-main)";
       if (vsAI && currentPlayer === 2) {
-        statusTextEl.textContent = "Profe Bot está preparando su poción...";
+        statusTextEl.textContent = "Profesor Bot está preparando su poción...";
       } else {
-        const name = currentPlayer === 1 ? "Bruja Escarlata" : "Erudito Esmeralda";
+        const name = currentPlayer === 1 ? "Lúa" : "Oponente";
         statusTextEl.textContent = selected
           ? `${name}: ¡toca una casilla iluminada para colocar el caldero!`
           : `Turno de ${name}: ¡elige un caldero!`;
