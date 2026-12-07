@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Arithmancy Spellbook Duel</title>
+<style>
+  :root {
+    --bg-dark: #161320;
+    --bg-card: #221d33;
+    --parchment: #f4e8c1;
+    --parchment-dark: #e2cfa1;
+    --parchment-border: #8c6d3f;
+    --gold: #f5c542;
+    --gold-glow: rgba(245, 197, 66, 0.55);
+    --p1-main: #9e1b24;
+    --p1-accent: #f3c13a;
+    --p1-dark: #5e0e14;
+    --p2-main: #1b6b46;
+    --p2-accent: #cfd8dc;
+    --p2-dark: #0f3f29;
+    --text-light: #fdf8eb;
+    --text-muted: #c2b8a3;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: radial-gradient(circle at top, #282140 0%, var(--bg-dark) 75%);
+    color: var(--text-light);
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 18px;
+    overflow-x: hidden;
+  }
+
+  /* Header & Controls */
+  header {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(245, 197, 66, 0.35);
+    letter-spacing: 0.5px;
+  }
+
+  #easter-feather {
+    font-size: 1.65rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+  }
+
+  #easter-feather:active {
+    transform: scale(1.3) rotate(-15deg);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--parchment-border);
+    background: var(--bg-card);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    background: #2f2847;
+  }
+
+  button:active {
+    transform: scale(0.96);
+  }
+
+  button.active-mode {
+    background: var(--gold);
+    color: #241908;
+    border-color: #fff3c4;
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+
+  /* Status Banner */
+  #status-banner {
+    width: 100%;
+    max-width: 540px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 197, 66, 0.3);
+    border-radius: 12px;
+    padding: 9px 14px;
+    text-align: center;
+    font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  .turn-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Main Arena */
+  main {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.6s ease;
+  }
+
+  main.levitating {
+    animation: levitateBoard 2.6s ease-in-out infinite;
+  }
+
+  @keyframes levitateBoard {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1.2deg); }
+  }
+
+  /* Player Trays (Shelves) */
+  .shelf {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1.5px solid rgba(245, 197, 66, 0.25);
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .shelf.active-turn {
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(245, 197, 66, 0.22);
+  }
+
+  .shelf-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 0 4px;
+  }
+
+  .shelf-pieces {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    align-items: center;
+    justify-items: center;
+    min-height: 62px;
+  }
+
+  .tray-slot {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  /* 3x3 Parchment Board */
+  .board {
+    width: min(86vw, 340px);
+    height: min(86vw, 340px);
+    background: linear-gradient(145deg, var(--parchment), var(--parchment-dark));
+    border: 4px solid var(--parchment-border);
+    border-radius: 18px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(139, 101, 46, 0.35);
+  }
+
+  .cell {
+    background: rgba(139, 101, 46, 0.12);
+    border: 2px dashed rgba(139, 101, 46, 0.45);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+
+  .cell.valid-target {
+    background: rgba(245, 197, 66, 0.32);
+    border: 2px solid #d49b1a;
+    box-shadow: inset 0 0 12px rgba(245, 197, 66, 0.65);
+  }
+
+  .cell.valid-target:hover {
+    transform: scale(1.03);
+  }
+
+  .cell.win-cell {
+    background: rgba(245, 197, 66, 0.55);
+    border: 3px solid #b57b00;
+    animation: pulseWin 0.9s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseWin {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
+  /* Spellbook Pieces */
+  .spellbook {
+    border-radius: 7px 11px 11px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Book Spine & Pages Detail */
+  .spellbook::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 3px;
+    bottom: 3px;
+    width: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .spellbook::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 1px;
+    background: #f6eed9;
+  }
+
+  .spellbook.p1 {
+    background: linear-gradient(135deg, var(--p1-main), var(--p1-dark));
+    border: 2px solid var(--p1-accent);
+    color: var(--p1-accent);
+  }
+
+  .spellbook.p2 {
+    background: linear-gradient(135deg, var(--p2-main), var(--p2-dark));
+    border: 2px solid var(--p2-accent);
+    color: var(--p2-accent);
+  }
+
+  /* Sizes: 1 = Small, 2 = Medium, 3 = Large */
+  .spellbook.size-1 {
+    width: 36px;
+    height: 42px;
+    font-size: 0.78rem;
+  }
+
+  .spellbook.size-2 {
+    width: 52px;
+    height: 60px;
+    font-size: 1rem;
+  }
+
+  .spellbook.size-3 {
+    width: 70px;
+    height: 80px;
+    font-size: 1.25rem;
+  }
+
+  /* Compact sizing inside shelf trays */
+  .tray-slot .spellbook.size-1 { width: 28px; height: 34px; font-size: 0.7rem; }
+  .tray-slot .spellbook.size-2 { width: 36px; height: 44px; font-size: 0.85rem; }
+  .tray-slot .spellbook.size-3 { width: 44px; height: 54px; font-size: 1rem; }
+
+  .spellbook.selected {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 0 16px 4px var(--gold);
+    z-index: 5;
+  }
+
+  .book-emblem {
+    font-weight: bold;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .book-size-tag {
+    font-size: 0.6em;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    margin-top: 2px;
+    pointer-events: none;
+  }
+
+  /* Stack indicator badge when a book covers another */
+  .stack-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #241908;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 6;
+  }
+
+  /* Modal / Rules Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 18, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--parchment);
+    color: #2b1d0e;
+    border: 4px solid var(--parchment-border);
+    border-radius: 16px;
+    max-width: 440px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .modal-card h2 {
+    margin-top: 0;
+    color: #6b141a;
+    font-size: 1.35rem;
+  }
+
+  .modal-card ul {
+    padding-left: 20px;
+    line-height: 1.5;
+    font-size: 0.96rem;
+  }
+
+  .modal-card li {
+    margin-bottom: 8px;
+  }
+
+  .modal-close {
+    width: 100%;
+    margin-top: 10px;
+    background: #6b141a;
+    color: #fff6dc;
+    border-color: #3d090d;
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  /* Toast Banner for Easter Egg */
+  #toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #3c2a6e, #1e1638);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  #toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  footer {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="toast">✨ Wingardium Leviosa! ✨</div>
+
+<header>
+  <div class="title-row">
+    <h1>Arithmancy Spellbook Duel</h1>
+    <span id="easter-feather" title="Tap me...">🪶</span>
+  </div>
+  <div class="toolbar">
+    <button id="btn-mode-ai" class="active-mode">1P vs Prof. Bot</button>
+    <button id="btn-mode-2p">2-Player Duel</button>
+    <button id="btn-rules">📜 Rules</button>
+    <button id="btn-sound">🔊 Sound</button>
+    <button id="btn-reset">🔄 New Duel</button>
+  </div>
+</header>
+
+<div id="status-banner">
+  <span class="turn-dot" id="turn-dot" style="background: var(--p1-main);"></span>
+  <span id="status-text">Scarlet Witch's Turn — Pick a Spellbook!</span>
+</div>
+
+<main id="arena">
+  <!-- Player 2 Shelf (Top) -->
+  <section class="shelf" id="shelf-p2">
+    <div class="shelf-header">
+      <span id="p2-label">🌿 Emerald Scholar (Bot)</span>
+      <span>S • M • L Tomes</span>
+    </div>
+    <div class="shelf-pieces" id="tray-p2"></div>
+  </section>
+
+  <!-- 3x3 Parchment Grid -->
+  <section class="board" id="board" aria-label="3 by 3 Arithmancy Grid"></section>
+
+  <!-- Player 1 Shelf (Bottom) -->
+  <section class="shelf active-turn" id="shelf-p1">
+    <div class="shelf-header">
+      <span id="p1-label">🦁 Scarlet Witch (You)</span>
+      <span>S • M • L Tomes</span>
+    </div>
+    <div class="shelf-pieces" id="tray-p1"></div>
+  </section>
+</main>
+
+<footer>
+  Crafted with Magic for Christmas 2026 • Tap a book, then tap a glowing square
+</footer>
+
+<!-- Rules Modal -->
+<div class="modal-backdrop" id="rules-modal">
+  <div class="modal-card">
+    <h2>📜 How to Win the Spellbook Duel</h2>
+    <ul>
+      <li><strong>Goal:</strong> Line up <strong>3 visible spellbooks</strong> of your house color horizontally, vertically, or diagonally.</li>
+      <li><strong>Three Sizes:</strong> Each player has 2 Small (<strong>S</strong>), 2 Medium (<strong>M</strong>), and 2 Large (<strong>L</strong>) tomes.</li>
+      <li><strong>Stacking Magic:</strong> On your turn, either place a new book from your shelf onto the grid <em>or</em> move one of your visible books already on the board.</li>
+      <li><strong>Cover Smaller Tomes:</strong> A larger spellbook can land right on top of <em>any</em> smaller book (yours or your opponent's!).</li>
+      <li><strong>Watch Out:</strong> Lifting a book from the board reveals whatever was hidden underneath!</li>
+    </ul>
+    <button class="modal-close" id="btn-close-rules">Mischief Managed — Let's Play!</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* =========================================================
+     1. WEB AUDIO MAGICAL SYNTHESIZER (Zero External Assets)
+     ========================================================= */
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, type, duration, delay = 0, gainVal = 0.14, slideTo = null) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) {
+      osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+    }
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const sfx = {
+    select() {
+      playTone(587.33, "sine", 0.16, 0, 0.12, 880); // D5 -> A5 sparkle
+    },
+    place() {
+      playTone(330, "triangle", 0.18, 0, 0.16, 196); // Soft book thud
+      playTone(659.25, "sine", 0.22, 0.04, 0.09);   // Chime
+    },
+    gobble() {
+      playTone(220, "sawtooth", 0.24, 0, 0.12, 110); // Deep slam
+      playTone(523.25, "sine", 0.25, 0.05, 0.11);
+      playTone(783.99, "sine", 0.28, 0.11, 0.11);
+    },
+    win() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      notes.forEach((n, i) => playTone(n, "triangle", 0.45, i * 0.09, 0.15));
+    },
+    leviosa() {
+      const notes = [440, 554.37, 659.25, 880, 1108.73, 1318.51];
+      notes.forEach((n, i) => playTone(n, "sine", 0.5, i * 0.07, 0.12, n * 1.03));
+    }
+  };
+
+  /* =========================================================
+     2. GAME STATE & CONSTANTS
+     ========================================================= */
+  const WIN_LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Cols
+    [0, 4, 8], [2, 4, 6]             // Diagonals
+  ];
+
+  const SIZE_LABELS = { 1: "S", 2: "M", 3: "L" };
+  const EMBLEMS = { 1: "⚡", 2: "🔮" };
+
+  let vsAI = true;
+  let currentPlayer = 1; // 1 = Scarlet Witch, 2 = Emerald Scholar / Bot
+  let board = [];        // Array of 9 stacks: [{ player, size, id }, ...]
+  let reserves = { 1: [], 2: [] };
+  let selected = null;   // { source: 'reserve' | 'board', player, size, index, id }
+  let gameOver = false;
+  let winningCells = [];
+  let aiTimer = null;
+
+  /* =========================================================
+     3. INITIALIZATION & RULES ENGINE
+     ========================================================= */
+  function initGame() {
+    clearTimeout(aiTimer);
+    board = Array.from({ length: 9 }, () => []);
+    reserves = {
+      1: [
+        { id: "p1-s1", player: 1, size: 1 },
+        { id: "p1-s2", player: 1, size: 1 },
+        { id: "p1-m1", player: 1, size: 2 },
+        { id: "p1-m2", player: 1, size: 2 },
+        { id: "p1-l1", player: 1, size: 3 },
+        { id: "p1-l2", player: 1, size: 3 }
+      ],
+      2: [
+        { id: "p2-s1", player: 2, size: 1 },
+        { id: "p2-s2", player: 2, size: 1 },
+        { id: "p2-m1", player: 2, size: 2 },
+        { id: "p2-m2", player: 2, size: 2 },
+        { id: "p2-l1", player: 2, size: 3 },
+        { id: "p2-l2", player: 2, size: 3 }
+      ]
+    };
+    currentPlayer = 1;
+    selected = null;
+    gameOver = false;
+    winningCells = [];
+    updateLabels();
+    render();
+  }
+
+  function topPiece(cellIdx, customBoard = board) {
+    const stack = customBoard[cellIdx];
+    return stack.length ? stack[stack.length - 1] : null;
+  }
+
+  function isValidMove(sel, targetCell, customBoard = board) {
+    if (!sel) return false;
+    if (sel.source === "board" && sel.index === targetCell) return false;
+    const top = topPiece(targetCell, customBoard);
+    return !top || sel.size > top.size;
+  }
+
+  function checkWinner(customBoard = board) {
+    let p1Lines = [];
+    let p2Lines = [];
+
+    for (const line of WIN_LINES) {
+      const a = topPiece(line[0], customBoard);
+      const b = topPiece(line[1], customBoard);
+      const c = topPiece(line[2], customBoard);
+      if (a && b && c && a.player === b.player && b.player === c.player) {
+        if (a.player === 1) p1Lines.push(line);
+        if (a.player === 2) p2Lines.push(line);
+      }
+    }
+
+    // Note: Lifting a piece can uncover an opponent's 3-in-a-row!
+    if (p1Lines.length && p2Lines.length) {
+      // If current player uncovered opponent's line AND completed their own, opponent wins
+      const other = currentPlayer === 1 ? 2 : 1;
+      return { winner: other, line: other === 1 ? p1Lines[0] : p2Lines[0] };
+    }
+    if (p1Lines.length) return { winner: 1, line: p1Lines[0] };
+    if (p2Lines.length) return { winner: 2, line: p2Lines[0] };
+    return null;
+  }
+
+  function executeMove(move) {
+    if (gameOver) return;
+
+    const hadPiece = topPiece(move.to) !== null;
+    let pieceObj;
+
+    if (move.source === "reserve") {
+      const idx = reserves[move.player].findIndex(p => p.id === move.id);
+      if (idx === -1) return;
+      pieceObj = reserves[move.player].splice(idx, 1)[0];
+    } else {
+      pieceObj = board[move.from].pop();
+    }
+
+    board[move.to].push(pieceObj);
+    selected = null;
+
+    if (hadPiece) {
+      sfx.gobble();
+    } else {
+      sfx.place();
+    }
+
+    const result = checkWinner(board);
+    if (result) {
+      gameOver = true;
+      winningCells = result.line;
+      render();
+      sfx.win();
+      launchConfetti(110);
+      return;
+    }
+
+    currentPlayer = currentPlayer === 1 ? 2 : 1;
+    render();
+
+    if (!gameOver && vsAI && currentPlayer === 2) {
+      aiTimer = setTimeout(makeAIMove, 520);
+    }
+  }
+
+  /* =========================================================
+     4. PROF. BOT (SMART HEURISTIC AI)
+     ========================================================= */
+  function getAllLegalMoves(player, customBoard, customReserves) {
+    const moves = [];
+    // Unique sizes available in reserve
+    const seenSizes = new Set();
+    for (const p of customReserves[player]) {
+      if (seenSizes.has(p.size)) continue;
+      seenSizes.add(p.size);
+      for (let cell = 0; cell < 9; cell++) {
+        const top = topPiece(cell, customBoard);
+        if (!top || p.size > top.size) {
+          moves.push({ source: "reserve", player, size: p.size, id: p.id, to: cell });
+        }
+      }
+    }
+    // Exposed pieces on board
+    for (let from = 0; from < 9; from++) {
+      const top = topPiece(from, customBoard);
+      if (top && top.player === player) {
+        for (let to = 0; to < 9; to++) {
+          if (from === to) continue;
+          const destTop = topPiece(to, customBoard);
+          if (!destTop || top.size > destTop.size) {
+            moves.push({ source: "board", player, size: top.size, from, to });
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function simulateMove(move, simBoard, simReserves) {
+    const bCopy = simBoard.map(stack => [...stack]);
+    const rCopy = {
+      1: [...simReserves[1]],
+      2: [...simReserves[2]]
+    };
+    let piece;
+    if (move.source === "reserve") {
+      const idx = rCopy[move.player].findIndex(p => p.id === move.id);
+      piece = rCopy[move.player].splice(idx, 1)[0];
+    } else {
+      piece = bCopy[move.from].pop();
+    }
+    bCopy[move.to].push(piece);
+    return { bCopy, rCopy };
+  }
+
+  function makeAIMove() {
+    if (gameOver || currentPlayer !== 2) return;
+    const legal = getAllLegalMoves(2, board, reserves);
+    if (!legal.length) return;
+
+    // Filter out self-sabotaging moves that immediately reveal a Player 1 win
+    const safeMoves = legal.filter(m => {
+      const { bCopy } = simulateMove(m, board, reserves);
+      const res = checkWinner(bCopy);
+      return !(res && res.winner === 1);
+    });
+
+    const pool = safeMoves.length ? safeMoves : legal;
+
+    // 1. Immediate winning move
+    for (const m of pool) {
+      const { bCopy } = simulateMove(m, board, reserves);
+      const res = checkWinner(bCopy);
+      if (res && res.winner === 2) {
+        executeMove(m);
+        return;
+      }
+    }
+
+    // 2. Block opponent's immediate win
+    const p1Threats = new Set();
+    const p1Moves = getAllLegalMoves(1, board, reserves);
+    for (const pm of p1Moves) {
+      const { bCopy } = simulateMove(pm, board, reserves);
+      const res = checkWinner(bCopy);
+      if (res && res.winner === 1) {
+        p1Threats.add(pm.to);
+      }
+    }
+
+    if (p1Threats.size > 0) {
+      const blockers = pool.filter(m => p1Threats.has(m.to));
+      if (blockers.length) {
+        // Prefer blocking with largest available piece
+        blockers.sort((a, b) => b.size - a.size);
+        executeMove(blockers[0]);
+        return;
+      }
+    }
+
+    // 3. Score remaining moves (center control, gobbling opponent, building 2-in-a-row)
+    let bestScore = -Infinity;
+    let bestCandidates = [];
+
+    for (const m of pool) {
+      let score = Math.random() * 2;
+      const destTop = topPiece(m.to, board);
+      if (m.to === 4) score += 4;
+      if ([0, 2, 6, 8].includes(m.to)) score += 2;
+      if (destTop && destTop.player === 1) score += 3.5;
+      if (m.source === "reserve" && m.size === 3 && m.to === 4) score += 2;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestCandidates = [m];
+      } else if (Math.abs(score - bestScore) < 0.5) {
+        bestCandidates.push(m);
+      }
+    }
+
+    const chosen = bestCandidates[Math.floor(Math.random() * bestCandidates.length)];
+    executeMove(chosen);
+  }
+
+  /* =========================================================
+     5. RENDERING & INTERACTION
+     ========================================================= */
+  const boardEl = document.getElementById("board");
+  const trayP1El = document.getElementById("tray-p1");
+  const trayP2El = document.getElementById("tray-p2");
+  const shelfP1El = document.getElementById("shelf-p1");
+  const shelfP2El = document.getElementById("shelf-p2");
+  const statusTextEl = document.getElementById("status-text");
+  const turnDotEl = document.getElementById("turn-dot");
+
+  function createBookElement(piece, isSelected, stackCount = 1) {
+    const div = document.createElement("div");
+    div.className = `spellbook p${piece.player} size-${piece.size}` + (isSelected ? " selected" : "");
+
+    const emblem = document.createElement("span");
+    emblem.className = "book-emblem";
+    emblem.textContent = EMBLEMS[piece.player];
+
+    const tag = document.createElement("span");
+    tag.className = "book-size-tag";
+    tag.textContent = SIZE_LABELS[piece.size];
+
+    div.appendChild(emblem);
+    div.appendChild(tag);
+
+    if (stackCount > 1) {
+      const badge = document.createElement("span");
+      badge.className = "stack-badge";
+      badge.textContent = stackCount;
+      badge.title = `${stackCount} spellbooks stacked here`;
+      div.appendChild(badge);
+    }
+
+    return div;
+  }
+
+  function updateLabels() {
+    document.getElementById("p1-label").textContent = vsAI
+      ? "🦁 Scarlet Witch (You)"
+      : "🦁 Scarlet Witch (Player 1)";
+    document.getElementById("p2-label").textContent = vsAI
+      ? "🌿 Emerald Scholar (Prof. Bot)"
+      : "🌿 Emerald Scholar (Player 2)";
+  }
+
+  function render() {
+    // Update turn highlight
+    shelfP1El.classList.toggle("active-turn", !gameOver && currentPlayer === 1);
+    shelfP2El.classList.toggle("active-turn", !gameOver && currentPlayer === 2);
+
+    // Status message
+    if (gameOver) {
+      const winnerName = currentPlayer === 1
+        ? "Scarlet Witch"
+        : (vsAI ? "Prof. Bot" : "Emerald Scholar");
+      // Check actual winner from winningCells
+      const actualWinner = topPiece(winningCells[0]).player;
+      const finalName = actualWinner === 1
+        ? "Scarlet Witch"
+        : (vsAI ? "Prof. Bot" : "Emerald Scholar");
+      turnDotEl.style.background = actualWinner === 1 ? "var(--p1-main)" : "var(--p2-main)";
+      statusTextEl.textContent = `🏆 ${finalName} Wins the Duel!`;
+    } else {
+      turnDotEl.style.background = currentPlayer === 1 ? "var(--p1-main)" : "var(--p2-main)";
+      if (vsAI && currentPlayer === 2) {
+        statusTextEl.textContent = "Prof. Bot is consulting ancient tomes...";
+      } else {
+        const name = currentPlayer === 1 ? "Scarlet Witch" : "Emerald Scholar";
+        statusTextEl.textContent = selected
+          ? `${name}: Tap a glowing square to cast!`
+          : `${name}'s Turn — Pick a Spellbook`;
+      }
+    }
+
+    // Render Trays
+    [1, 2].forEach(player => {
+      const trayEl = player === 1 ? trayP1El : trayP2El;
+      trayEl.innerHTML = "";
+      const templateOrder = ["s1", "s2", "m1", "m2", "l1", "l2"];
+
+      templateOrder.forEach(suffix => {
+        const slot = document.createElement("div");
+        slot.className = "tray-slot";
+        const pieceId = `p${player}-${suffix}`;
+        const piece = reserves[player].find(p => p.id === pieceId);
+
+        if (piece) {
+          const isSel = selected && selected.source === "reserve" && selected.id === piece.id;
+          const bookEl = createBookElement(piece, isSel, 1);
+
+          bookEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (gameOver) return;
+            if (vsAI && currentPlayer === 2) return;
+            if (piece.player !== currentPlayer) return;
+
+            if (isSel) {
+              selected = null;
+            } else {
+              selected = {
+                source: "reserve",
+                player: piece.player,
+                size: piece.size,
+                id: piece.id
+              };
+              sfx.select();
+            }
+            render();
+          });
+
+          slot.appendChild(bookEl);
+        }
+        trayEl.appendChild(slot);
+      });
+    });
+
+    // Render 3x3 Board
+    boardEl.innerHTML = "";
+    for (let i = 0; i < 9; i++) {
+      const cellEl = document.createElement("div");
+      cellEl.className = "cell";
+
+      if (winningCells.includes(i)) {
+        cellEl.classList.add("win-cell");
+      } else if (!gameOver && selected && isValidMove(selected, i)) {
+        cellEl.classList.add("valid-target");
+      }
+
+      const stack = board[i];
+      const top = topPiece(i);
+
+      if (top) {
+        const isSel = selected && selected.source === "board" && selected.index === i;
+        const bookEl = createBookElement(top, isSel, stack.length);
+        cellEl.appendChild(bookEl);
+      }
+
+      cellEl.addEventListener("click", () => {
+        if (gameOver) return;
+        if (vsAI && currentPlayer === 2) return;
+
+        // Case A: A piece is already selected and this cell is a valid destination
+        if (selected && isValidMove(selected, i)) {
+          executeMove({
+            source: selected.source,
+            player: currentPlayer,
+            size: selected.size,
+            id: selected.id,
+            from: selected.index,
+            to: i
+          });
+          return;
+        }
+
+        // Case B: Tapping your own exposed piece on the board to pick it up / deselect it
+        if (top && top.player === currentPlayer) {
+          if (selected && selected.source === "board" && selected.index === i) {
+            selected = null;
+          } else {
+            selected = {
+              source: "board",
+              player: top.player,
+              size: top.size,
+              index: i
+            };
+            sfx.select();
+          }
+          render();
+        }
+      });
+
+      boardEl.appendChild(cellEl);
+    }
+  }
+
+  /* =========================================================
+     6. TOOLBAR, MODAL & WINGARDIUM LEVIOSA EASTER EGG
+     ========================================================= */
+  const btnAI = document.getElementById("btn-mode-ai");
+  const btn2P = document.getElementById("btn-mode-2p");
+  const btnSound = document.getElementById("btn-sound");
+  const btnReset = document.getElementById("btn-reset");
+  const btnRules = document.getElementById("btn-rules");
+  const rulesModal = document.getElementById("rules-modal");
+  const btnCloseRules = document.getElementById("btn-close-rules");
+
+  btnAI.addEventListener("click", () => {
+    vsAI = true;
+    btnAI.classList.add("active-mode");
+    btn2P.classList.remove("active-mode");
+    initGame();
+  });
+
+  btn2P.addEventListener("click", () => {
+    vsAI = false;
+    btn2P.classList.add("active-mode");
+    btnAI.classList.remove("active-mode");
+    initGame();
+  });
+
+  btnSound.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+    if (soundEnabled) sfx.select();
+  });
+
+  btnReset.addEventListener("click", () => {
+    sfx.select();
+    initGame();
+  });
+
+  btnRules.addEventListener("click", () => rulesModal.classList.add("open"));
+  btnCloseRules.addEventListener("click", () => rulesModal.classList.remove("open"));
+  rulesModal.addEventListener("click", (e) => {
+    if (e.target === rulesModal) rulesModal.classList.remove("open");
+  });
+
+  // Hidden Easter Egg: Tap the floating feather 5 times
+  let featherTaps = 0;
+  let featherResetTimer = null;
+  const featherEl = document.getElementById("easter-feather");
+  const arenaEl = document.getElementById("arena");
+  const toastEl = document.getElementById("toast");
+
+  featherEl.addEventListener("click", () => {
+    featherTaps++;
+    clearTimeout(featherResetTimer);
+    featherResetTimer = setTimeout(() => { featherTaps = 0; }, 2200);
+
+    playTone(500 + featherTaps * 95, "sine", 0.14, 0, 0.1);
+
+    if (featherTaps >= 5) {
+      featherTaps = 0;
+      sfx.leviosa();
+      launchConfetti(150);
+      arenaEl.classList.add("levitating");
+      toastEl.classList.add("show");
+
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3400);
+
+      setTimeout(() => {
+        arenaEl.classList.remove("levitating");
+      }, 5200);
+    }
+  });
+
+  /* =========================================================
+     7. MAGICAL CONFETTI PARTICLE ENGINE
+     ========================================================= */
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let animId = null;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count = 100) {
+    const colors = ["#f5c542", "#9e1b24", "#1b6b46", "#ffffff", "#a882ff"];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.35,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 2.2 + Math.random() * 3.8,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.15,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+    if (!animId) animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vRot;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+
+    particles = particles.filter(p => p.y < canvas.height + 30);
+    if (particles.length > 0) {
+      animId = requestAnimationFrame(animateConfetti);
+    } else {
+      animId = null;
+    }
+  }
+
+  // Start first match
+  initGame();
+})();
+</script>
+</body>
+</html>
