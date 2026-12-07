@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Arithmancy Spellbook Duel</title>
+<title>Duelo de grimorios de Aritmancia</title>
 <style>
   @font-face {
     font-family: "Harry P";
@@ -487,66 +487,66 @@
 <body>
 
 <canvas id="confetti-canvas"></canvas>
-<div id="toast">✨ Wingardium Leviosa! ✨</div>
+<div id="toast">✨ ¡Wingardium Leviosa! ✨</div>
 
 <header>
   <div class="title-row">
-    <h1>Arithmancy Spellbook Duel</h1>
-    <span id="easter-feather" title="Tap me...">🪶</span>
+    <h1>Duelo de grimorios de Aritmancia</h1>
+    <span id="easter-feather" title="Tócame...">🪶</span>
   </div>
   <div class="toolbar">
-    <button id="btn-mode-ai" class="active-mode">1P vs Prof. Bot</button>
-    <button id="btn-mode-2p">2-Player Duel</button>
-    <button id="btn-rules">📜 Rules</button>
-    <button id="btn-sound">🔊 Sound</button>
-    <button id="btn-reset">🔄 New Duel</button>
+    <button id="btn-mode-ai" class="active-mode">1 jugador vs. Profe Bot</button>
+    <button id="btn-mode-2p">Duelo de 2 jugadores</button>
+    <button id="btn-rules">📜 Reglas</button>
+    <button id="btn-sound">🔊 Sonido</button>
+    <button id="btn-reset">🔄 Nuevo duelo</button>
   </div>
 </header>
 
 <div id="status-banner">
   <span class="turn-dot" id="turn-dot" style="background: var(--p1-main);"></span>
-  <span id="status-text">Scarlet Witch's Turn — Pick a Spellbook!</span>
+  <span id="status-text">Turno de la Bruja Escarlata: ¡elige un grimorio!</span>
 </div>
 
 <main id="arena">
   <!-- Player 2 Shelf (Top) -->
   <section class="shelf" id="shelf-p2">
     <div class="shelf-header">
-      <span id="p2-label">🌿 Emerald Scholar (Bot)</span>
-      <span>S • M • L Tomes</span>
+      <span id="p2-label">🌿 Erudito Esmeralda (Profe Bot)</span>
+      <span>Tomos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p2"></div>
   </section>
 
   <!-- 3x3 Parchment Grid -->
-  <section class="board" id="board" aria-label="3 by 3 Arithmancy Grid"></section>
+  <section class="board" id="board" aria-label="Cuadrícula de Aritmancia de 3 por 3"></section>
 
   <!-- Player 1 Shelf (Bottom) -->
   <section class="shelf active-turn" id="shelf-p1">
     <div class="shelf-header">
-      <span id="p1-label">🦁 Scarlet Witch (You)</span>
-      <span>S • M • L Tomes</span>
+      <span id="p1-label">🦁 Bruja Escarlata (tú)</span>
+      <span>Tomos P • M • G</span>
     </div>
     <div class="shelf-pieces" id="tray-p1"></div>
   </section>
 </main>
 
 <footer>
-  Crafted with Magic for Christmas 2026 • Tap a book, then tap a glowing square
+  Hecho con magia para la Navidad de 2026 • Toca un grimorio y luego una casilla iluminada
 </footer>
 
 <!-- Rules Modal -->
 <div class="modal-backdrop" id="rules-modal">
   <div class="modal-card">
-    <h2>📜 How to Win the Spellbook Duel</h2>
+    <h2>📜 Cómo ganar el duelo de grimorios</h2>
     <ul>
-      <li><strong>Goal:</strong> Line up <strong>3 visible spellbooks</strong> of your house color horizontally, vertically, or diagonally.</li>
-      <li><strong>Three Sizes:</strong> Each player has 2 Small (<strong>S</strong>), 2 Medium (<strong>M</strong>), and 2 Large (<strong>L</strong>) tomes.</li>
-      <li><strong>Stacking Magic:</strong> On your turn, either place a new book from your shelf onto the grid <em>or</em> move one of your visible books already on the board.</li>
-      <li><strong>Cover Smaller Tomes:</strong> A larger spellbook can land right on top of <em>any</em> smaller book (yours or your opponent's!).</li>
-      <li><strong>Watch Out:</strong> Lifting a book from the board reveals whatever was hidden underneath!</li>
+      <li><strong>Objetivo:</strong> Alinea <strong>3 grimorios visibles</strong> de tu color, horizontal, vertical o diagonalmente.</li>
+      <li><strong>Tres tamaños:</strong> Cada jugador tiene 2 tomos pequeños (<strong>P</strong>), 2 medianos (<strong>M</strong>) y 2 grandes (<strong>G</strong>).</li>
+      <li><strong>Magia de apilar:</strong> En tu turno, coloca un grimorio de tu estante en el tablero <em>o</em> mueve uno de tus grimorios visibles que ya esté en el tablero.</li>
+      <li><strong>Cubre los tomos más pequeños:</strong> Un grimorio más grande puede colocarse encima de <em>cualquier</em> grimorio más pequeño (¡tuyo o de tu rival!).</li>
+      <li><strong>Ojo:</strong> Si levantas un grimorio del tablero, ¡se revela lo que estaba oculto debajo!</li>
     </ul>
-    <button class="modal-close" id="btn-close-rules">Mischief Managed — Let's Play!</button>
+    <button class="modal-close" id="btn-close-rules">¡Travesura realizada! ¡A jugar!</button>
   </div>
 </div>
 
@@ -625,7 +625,7 @@
     [0, 4, 8], [2, 4, 6]             // Diagonals
   ];
 
-  const SIZE_LABELS = { 1: "S", 2: "M", 3: "L" };
+  const SIZE_LABELS = { 1: "P", 2: "M", 3: "G" };
   const EMBLEMS = { 1: "⚡", 2: "🔮" };
 
   let vsAI = true;
@@ -896,7 +896,7 @@
       const badge = document.createElement("span");
       badge.className = "stack-badge";
       badge.textContent = stackCount;
-      badge.title = `${stackCount} spellbooks stacked here`;
+      badge.title = `${stackCount} grimorios apilados aquí`;
       div.appendChild(badge);
     }
 
@@ -905,11 +905,11 @@
 
   function updateLabels() {
     document.getElementById("p1-label").textContent = vsAI
-      ? "🦁 Scarlet Witch (You)"
-      : "🦁 Scarlet Witch (Player 1)";
+      ? "🦁 Bruja Escarlata (tú)"
+      : "🦁 Bruja Escarlata (jugador 1)";
     document.getElementById("p2-label").textContent = vsAI
-      ? "🌿 Emerald Scholar (Prof. Bot)"
-      : "🌿 Emerald Scholar (Player 2)";
+      ? "🌿 Erudito Esmeralda (Profe Bot)"
+      : "🌿 Erudito Esmeralda (jugador 2)";
   }
 
   function render() {
@@ -920,24 +920,24 @@
     // Status message
     if (gameOver) {
       const winnerName = currentPlayer === 1
-        ? "Scarlet Witch"
-        : (vsAI ? "Prof. Bot" : "Emerald Scholar");
+        ? "Bruja Escarlata"
+        : (vsAI ? "Profe Bot" : "Erudito Esmeralda");
       // Check actual winner from winningCells
       const actualWinner = topPiece(winningCells[0]).player;
       const finalName = actualWinner === 1
-        ? "Scarlet Witch"
-        : (vsAI ? "Prof. Bot" : "Emerald Scholar");
+        ? "Bruja Escarlata"
+        : (vsAI ? "Profe Bot" : "Erudito Esmeralda");
       turnDotEl.style.background = actualWinner === 1 ? "var(--p1-main)" : "var(--p2-main)";
-      statusTextEl.textContent = `🏆 ${finalName} Wins the Duel!`;
+      statusTextEl.textContent = `🏆 ¡${finalName} gana el duelo!`;
     } else {
       turnDotEl.style.background = currentPlayer === 1 ? "var(--p1-main)" : "var(--p2-main)";
       if (vsAI && currentPlayer === 2) {
-        statusTextEl.textContent = "Prof. Bot is consulting ancient tomes...";
+        statusTextEl.textContent = "Profe Bot está consultando tomos antiguos...";
       } else {
-        const name = currentPlayer === 1 ? "Scarlet Witch" : "Emerald Scholar";
+        const name = currentPlayer === 1 ? "Bruja Escarlata" : "Erudito Esmeralda";
         statusTextEl.textContent = selected
-          ? `${name}: Tap a glowing square to cast!`
-          : `${name}'s Turn — Pick a Spellbook`;
+          ? `${name}: ¡toca una casilla iluminada para lanzar el hechizo!`
+          : `Turno de ${name}: ¡elige un grimorio!`;
       }
     }
 
@@ -1069,7 +1069,7 @@
 
   btnSound.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
-    btnSound.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+    btnSound.textContent = soundEnabled ? "🔊 Sonido" : "🔇 Silenciado";
     if (soundEnabled) sfx.select();
   });
 
