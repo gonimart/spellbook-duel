@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="A moonlit fantasy castle">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#11172f"/>
+      <stop offset=".58" stop-color="#30264d"/>
+      <stop offset="1" stop-color="#8b5360"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#312944"/>
+      <stop offset="1" stop-color="#101525"/>
+    </linearGradient>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#35314c"/>
+      <stop offset="1" stop-color="#171a2c"/>
+    </linearGradient>
+    <radialGradient id="moonGlow">
+      <stop stop-color="#f6dfb0" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f6dfb0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <circle cx="1240" cy="210" r="180" fill="url(#moonGlow)"/>
+  <circle cx="1240" cy="210" r="55" fill="#f3dfb7"/>
+  <g fill="#f7e7c2" opacity=".8">
+    <circle cx="160" cy="145" r="3"/><circle cx="290" cy="260" r="2"/>
+    <circle cx="420" cy="110" r="2"/><circle cx="580" cy="220" r="3"/>
+    <circle cx="720" cy="130" r="2"/><circle cx="910" cy="190" r="2"/>
+    <circle cx="1050" cy="80" r="3"/><circle cx="1450" cy="130" r="2"/>
+    <circle cx="1510" cy="300" r="3"/><circle cx="190" cy="345" r="2"/>
+  </g>
+  <path fill="#25233d" d="M0 590 180 470l120 82 160-155 160 185 155-125 140 133 180-170 145 145 140-103 220 130v408H0z"/>
+  <path fill="#171c30" d="M0 690 170 570l120 70 180-145 170 165 150-112 155 140 180-160 160 154 145-100 170 116v302H0z"/>
+  <path fill="url(#stone)" d="M260 690h1080v310H260z"/>
+  <path fill="#26263f" d="M310 535h140v155H310zm180-95h150v250H490zm182 72h135v178H672zm187-122h190v300H859zm230 48h150v252h-150z"/>
+  <path fill="#39334e" d="m295 535 85-120 85 120zm177-95 73-135 93 135zm181 72 67-112 74 112zm190-122 110-190 115 190zm228 48 78-126 90 126z"/>
+  <path fill="#27243c" d="m355 430 25-42 25 42zm153-10 42-78 46 78zm170 60 40-68 44 68zm238-177 60-104 62 104zm245 49 43-70 48 70z"/>
+  <g fill="#f4c875" opacity=".9">
+    <path d="M365 570h18v38h-18zm70 0h18v38h-18zm100-78h18v42h-18zm59 0h18v42h-18z"/>
+    <path d="M715 590h18v42h-18zm49 0h18v42h-18zm140-121h21v48h-21zm66 0h21v48h-21z"/>
+    <path d="M918 360h22v52h-22zm74 0h22v52h-22zm135 105h18v42h-18zm60 0h18v42h-18z"/>
+    <path d="M420 735h24v54h-24zm180 0h24v54h-24zm230 0h24v54h-24zm230 0h24v54h-24zm180 0h24v54h-24z"/>
+  </g>
+  <path fill="#11192a" d="M0 820q180-100 380 0t390 0 390 0 440 0v180H0z"/>
+  <path fill="url(#water)" d="M0 875q220-65 440 0t440 0 360 0 360 0v125H0z"/>
+  <g fill="#f4c875" opacity=".18">
+    <path d="M420 810h24v6h-24zm180 0h24v6h-24zm230 0h24v6h-24zm230 0h24v6h-24zm180 0h24v6h-24z"/>
+    <path d="M355 850h120v3H355zm350 22h180v4H705zm320-16h220v3h-220z"/>
+  </g>
+</svg>

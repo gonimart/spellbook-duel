@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Arithmancy Spellbook Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg-dark: #161320;
@@ -32,7 +35,9 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background: radial-gradient(circle at top, #282140 0%, var(--bg-dark) 75%);
+    background:
+      linear-gradient(rgba(18, 14, 28, 0.68), rgba(18, 14, 28, 0.82)),
+      url("castle-night.svg") center / cover fixed no-repeat;
     color: var(--text-light);
     font-family: Georgia, "Times New Roman", serif;
     display: flex;
@@ -63,7 +68,9 @@
 
   h1 {
     margin: 0;
-    font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+    font-family: "Cinzel Decorative", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.05rem, 4.2vw, 1.8rem);
+    line-height: 1.2;
     color: var(--gold);
     text-shadow: 0 2px 10px rgba(245, 197, 66, 0.35);
     letter-spacing: 0.5px;
@@ -456,6 +463,7 @@
     text-align: center;
     margin-top: 6px;
   }
+
 </style>
 </head>
 <body>
