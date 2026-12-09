@@ -281,7 +281,7 @@
   .board {
     width: min(100cqw, 100cqh, 500px);
     aspect-ratio: 1;
-    background: linear-gradient(145deg, var(--parchment), var(--parchment-dark));
+    background: linear-gradient(145deg, rgba(244, 232, 193, 0.62), rgba(226, 207, 161, 0.62));
     border: 4px solid var(--parchment-border);
     border-radius: 18px;
     padding: min(10px, 2cqh);
@@ -393,12 +393,6 @@
 
   .cauldron-emblem {
     font-weight: bold;
-    line-height: 1;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-  }
-
-  .cauldron-size-tag {
-    font-size: 0.45em;
     line-height: 1;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   }
@@ -579,9 +573,10 @@
 </footer>
 
 <!-- Rules Modal -->
-<div class="modal-backdrop" id="rules-modal">
+<div class="modal-backdrop open" id="rules-modal">
   <div class="modal-card">
     <h2>📜 Cómo ganar el duelo de calderos</h2>
+    <p>¡Bienvenidos al Duelo de Calderos! Preparen sus calderos y que comience la magia.</p>
     <ul>
       <li><strong>Objetivo:</strong> Alinea <strong>3 calderos visibles</strong> de tu color, horizontal, vertical o diagonalmente.</li>
       <li><strong>Tres tamaños:</strong> Cada jugador tiene 2 calderos pequeños (<strong>P</strong>), 2 medianos (<strong>M</strong>) y 2 grandes (<strong>G</strong>).</li>
@@ -922,14 +917,9 @@
     emblem.className = "cauldron-emblem";
     emblem.textContent = EMBLEMS[piece.player];
 
-    const tag = document.createElement("span");
-    tag.className = "cauldron-size-tag";
-    tag.textContent = SIZE_LABELS[piece.size];
-
     const content = document.createElement("span");
     content.className = "cauldron-content";
     content.appendChild(emblem);
-    content.appendChild(tag);
     div.appendChild(content);
 
     if (stackCount > 1) {
