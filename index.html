@@ -62,10 +62,7 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    background:
-      linear-gradient(rgba(18, 14, 28, 0.68), rgba(18, 14, 28, 0.82)),
-      url("dumbledores_office.png") center / contain no-repeat,
-      var(--bg-dark);
+    background: var(--bg-dark);
   }
 
   /* Header & Controls */
@@ -281,7 +278,10 @@
   .board {
     width: min(100cqw, 100cqh, 500px);
     aspect-ratio: 1;
-    background: linear-gradient(145deg, rgba(244, 232, 193, 0.62), rgba(226, 207, 161, 0.62));
+    background:
+      linear-gradient(145deg, rgba(244, 232, 193, 0.62), rgba(226, 207, 161, 0.62)),
+      url("dumbledores_office.png") center / cover no-repeat,
+      var(--bg-dark);
     border: 4px solid var(--parchment-border);
     border-radius: 18px;
     padding: min(10px, 2cqh);
