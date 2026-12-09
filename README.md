@@ -1,4 +1,4 @@
-# Duelo de calderos de Aritmancia
+# Duelo de calderos
 
 Un juego de estrategia para uno o dos jugadores: alinea tres calderos de tu color y cubre los más pequeños con calderos más grandes.
 
