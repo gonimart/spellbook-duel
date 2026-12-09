@@ -522,7 +522,7 @@
 <body>
 
 <canvas id="confetti-canvas"></canvas>
-<div id="toast">✨ Wingardium Leviosa! ✨</div>
+<div id="toast">✨ ¡Wingardium Leviosa! ✨</div>
 
 <header>
   <div class="title-row">
@@ -572,11 +572,20 @@
   Hecho con magia para la Navidad de 2026 • Toca un caldero y luego una casilla iluminada
 </footer>
 
+<!-- Welcome Modal -->
+<div class="modal-backdrop open" id="welcome-modal">
+  <div class="modal-card">
+    <h2>✨ ¡Bienvenida, Lúa! ✨</h2>
+    <p>Tío flor te preparó este duelo mágico de calderos. ¡Que gane la mejor hechicera!</p>
+    <button class="modal-close" id="btn-welcome-play">⚡ ¡A jugar de inmediato!</button>
+    <button class="modal-close" id="btn-welcome-rules">📜 Ver las reglas primero</button>
+  </div>
+</div>
+
 <!-- Rules Modal -->
-<div class="modal-backdrop open" id="rules-modal">
+<div class="modal-backdrop" id="rules-modal">
   <div class="modal-card">
     <h2>📜 Cómo ganar el duelo de calderos</h2>
-    <p>¡Bienvenidos al Duelo de Calderos! Preparen sus calderos y que comience la magia.</p>
     <ul>
       <li><strong>Objetivo:</strong> Alinea <strong>3 calderos visibles</strong> de tu color, horizontal, vertical o diagonalmente.</li>
       <li><strong>Tres tamaños:</strong> Cada jugador tiene 2 calderos pequeños (<strong>P</strong>), 2 medianos (<strong>M</strong>) y 2 grandes (<strong>G</strong>).</li>
@@ -1084,6 +1093,15 @@
   const btnRules = document.getElementById("btn-rules");
   const rulesModal = document.getElementById("rules-modal");
   const btnCloseRules = document.getElementById("btn-close-rules");
+  const welcomeModal = document.getElementById("welcome-modal");
+
+  document.getElementById("btn-welcome-play").addEventListener("click", () => {
+    welcomeModal.classList.remove("open");
+  });
+  document.getElementById("btn-welcome-rules").addEventListener("click", () => {
+    welcomeModal.classList.remove("open");
+    rulesModal.classList.add("open");
+  });
 
   btnAI.addEventListener("click", () => {
     vsAI = true;
